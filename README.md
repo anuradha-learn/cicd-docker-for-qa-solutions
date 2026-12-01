@@ -1,4 +1,6 @@
-# CI/CD and Docker for Modern QA
+# CI/CD and Docker for Modern 
+
+[![API tests](https://github.com/anuradha-learn/cicd-docker-for-qa-solutions/actions/workflows/api-tests.yml/badge.svg)](https://github.com/anuradha-learn/cicd-docker-for-qa-solutions/actions/workflows/api-tests.yml)
 
 Starter project for the free course **CI/CD and Docker for Modern QA: API and AI Test Suites with GitHub Actions and Copilot**, by Anuradha Agarwal.
 
