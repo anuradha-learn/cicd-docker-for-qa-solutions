@@ -35,5 +35,15 @@ jobs:
           echo "NexaDesk Lite did not start in 30 seconds"
           cat api.log
           exit 1
+
       - name: Run API tests
-        run: pytest
+        run: pytest --html=reports/report.html --self-contained-html
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-report
+          path: |
+            reports/
+            api.log
