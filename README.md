@@ -260,3 +260,6 @@ If something in this project does not work, open an issue on the GitHub reposito
 - your operating system and Python version (`python --version`)
 - the command you ran
 - the full error message
+
+
+only the AI tests are safe to run in parallel, and why the ticket tests aren't. The next person who tries minus n 4 won't lose an afternoon finding out."
