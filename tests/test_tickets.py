@@ -57,6 +57,22 @@ def test_filter_tickets_by_category(category,expected_count,base_url):
         assert ticket["category"]==category
 
 
+@pytest.mark.parametrize("priority,expected_count", [("P1", 1), ("P2", 1), ("P3", 3)])
+def test_filter_tickets_by_priority(priority,expected_count,base_url):
+    response = requests.get(f"{base_url}/tickets",params={"priority":priority})
+    tickets=response.json()
+    assert len(tickets)==expected_count
+    for ticket in tickets:
+        assert ticket["priority"]==priority
+
+def test_filter_by_category_and_priority(base_url):
+    response = requests.get(f"{base_url}/tickets", params={"category": "IT", "priority": "P3"})
+    tickets = response.json()
+    assert len(tickets) == 2
+    for ticket in tickets:
+        assert ticket["category"] == "IT"
+        assert ticket["priority"] == "P3"
+
 @pytest.mark.parametrize("ticket_id", [0,999,-1])
 
 def test_missing_ticket_returns_404(ticket_id,base_url):
@@ -79,4 +95,3 @@ def test_title_length_boundaries(base_url,length,expected_status):
     response = requests.post(f"{base_url}/tickets", json=ticket)
     assert response.status_code == expected_status
 
-    
