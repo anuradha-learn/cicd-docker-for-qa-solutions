@@ -5,7 +5,7 @@ import pytest
 import requests
 # BASE_URL = "http://127.0.0.1:8000"
 
-DATA_FILE= Path(__file__).parent / "data" / "Assistant_Questions.json"
+DATA_FILE= Path(__file__).parent / "data" / "assistant_questions.json"
 
 with open(DATA_FILE) as file:  
     QUESTIONS = json.load(file)

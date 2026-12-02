@@ -1,5 +1,6 @@
 import pytest
 import requests
+import uuid
 
 pytestmark=pytest.mark.api
 
@@ -11,7 +12,9 @@ NEW_TICKET={
 @pytest.fixture
 def new_ticket(base_url):
     print("Creating a new ticket for test...")
-    response = requests.post(f"{base_url}/tickets", json=NEW_TICKET)
+    # response = requests.post(f"{base_url}/tickets", json=NEW_TICKET)
+    ticket_data = {**NEW_TICKET, "title": f"Printer not working {uuid.uuid7()}"}
+    response = requests.post(f"{base_url}/tickets", json=ticket_data)
     ticket= response.json()
     yield ticket
     print("Deleting the new ticket after test...")
@@ -44,6 +47,5 @@ def test_new_ticket_can_be_fetched(new_ticket,base_url):
     response = requests.get(f"{base_url}/tickets/{new_ticket['id']}")
     assert response.status_code == 200
     ticket = response.json()
-    assert ticket["title"] == "Printer not working"
-
+    assert ticket["title"] == new_ticket["title"]
 
